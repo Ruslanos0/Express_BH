@@ -1,14 +1,16 @@
+
 const mongoose = require('mongoose');
-mongoose.connect('mongodb://127.0.0.1:27017/testMongoose2024');
 
-var schema = mongoose.Schema({ name: String })
-schema.methods.shh = function(){
+mongoose.connect('mongodb://127.0.0.1:27017/testMongoose2025');
 
-   console.log(this.name + "Шшшш")
 
-}
-const bh = mongoose.model('bh', schema);
+var bh = require('./models/bh.js').bh
 
-const spin = new bh({ name: 'Квазар' });
 
-spin.save().then(() => spin.bah());
+var bh = new bh({
+
+   title: "Квазар",
+   nick: "kvazar",
+
+})
+bh.save();
