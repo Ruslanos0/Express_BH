@@ -1,4 +1,3 @@
-
 var express = require("express");
 var router = express.Router();
 var User = require("../models/user").User;
@@ -8,7 +7,7 @@ router.get("/", function (req, res, next) {
 });
 
 router.get("/logreg", function (req, res, next) {
-  res.render("logreg", { title: "Вход" });
+  res.render("logreg", { title: "Вход", error: null });
 });
 
 /* POST login/registration page. */
@@ -32,7 +31,7 @@ router.post("/logreg", async function (req, res, next) {
       req.session.user_id = foundUser._id;
       res.redirect("/");
     } else {
-      res.render("logreg", { title: "Вход" });
+       res.render('logreg',{title: 'Вход', error: 'Пароль не верный'});
     }
   }
 });
