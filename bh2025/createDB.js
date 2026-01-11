@@ -1,4 +1,3 @@
-
 const { MongoClient } = require('mongodb');
 
 // or as an es module:
@@ -41,7 +40,6 @@ async function main() {
 
  console.log('Inserted documents =>', insertResult);
 
-
  return 'done.';
 
 }
@@ -52,5 +50,4 @@ main()
  .then(console.log)
 
  .catch(console.error)
-
  .finally(() => client.close());
