@@ -32,12 +32,14 @@ app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
 app.use(session({
- secret: "Threebh",
- cookie:{maxAge:60*1000},
- proxy: true,
- resave: true,
- saveUninitialized: true
-}))
+    secret: "Threebh",
+    cookie: { maxAge: 60 * 1000 },
+    proxy: true,
+    resave: true,
+    saveUninitialized: true,
+    store: MongoStore.create({ mongoUrl:"mongodb://localhost/plane2025"}),
+  })
+);
 
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
